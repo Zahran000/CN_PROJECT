@@ -64,6 +64,8 @@ def serve(client_if: str, server_if: str, client_ip: str, server_ip: str) -> Non
                 and bootp.op == 2
                 and bootp.giaddr == client_ip
                 and dhcp_type in (2, 5, 6)
+                and peer[0] == server_ip
+                and peer[1] == 67
             ):
                 destination_ip = (
                     "255.255.255.255"

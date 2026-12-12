@@ -1,0 +1,73 @@
+condition,run,client_namespace,subnet,test,status,duration_ms,address,query,detail
+reliable,1,cn-client20,192.168.20.0/24,dhcp_dora,success,25.593,192.168.20.100,,DORA completed; client address and default route configured
+reliable,1,cn-client20,192.168.20.0/24,dns_local,success,1.944,192.168.10.10,server.lab.test,A record received
+reliable,1,cn-client20,192.168.20.0/24,dns_upstream_first,success,32.974,"104.20.23.154,172.66.147.243",example.com,A record received
+reliable,1,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,0.529,"104.20.23.154,172.66.147.243",example.com,A record received
+reliable,1,cn-client30,192.168.30.0/24,dhcp_dora,success,29.083,192.168.30.100,,DORA completed; client address and default route configured
+reliable,1,cn-client30,192.168.30.0/24,dns_local,success,1.817,192.168.10.10,server.lab.test,A record received
+reliable,1,cn-client30,192.168.30.0/24,dns_upstream_first,success,39.993,"104.20.23.154,172.66.147.243",example.com,A record received
+reliable,1,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,0.768,"104.20.23.154,172.66.147.243",example.com,A record received
+reliable,2,cn-client20,192.168.20.0/24,dhcp_dora,success,37.273,192.168.20.100,,DORA completed; client address and default route configured
+reliable,2,cn-client20,192.168.20.0/24,dns_local,success,1.818,192.168.10.10,server.lab.test,A record received
+reliable,2,cn-client20,192.168.20.0/24,dns_upstream_first,success,38.791,"172.66.147.243,104.20.23.154",example.com,A record received
+reliable,2,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,0.675,"172.66.147.243,104.20.23.154",example.com,A record received
+reliable,2,cn-client30,192.168.30.0/24,dhcp_dora,success,26.217,192.168.30.100,,DORA completed; client address and default route configured
+reliable,2,cn-client30,192.168.30.0/24,dns_local,success,2.103,192.168.10.10,server.lab.test,A record received
+reliable,2,cn-client30,192.168.30.0/24,dns_upstream_first,success,38.017,"172.66.147.243,104.20.23.154",example.com,A record received
+reliable,2,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,0.747,"172.66.147.243,104.20.23.154",example.com,A record received
+reliable,3,cn-client20,192.168.20.0/24,dhcp_dora,success,28.644,192.168.20.100,,DORA completed; client address and default route configured
+reliable,3,cn-client20,192.168.20.0/24,dns_local,success,2.065,192.168.10.10,server.lab.test,A record received
+reliable,3,cn-client20,192.168.20.0/24,dns_upstream_first,success,37.919,"104.20.23.154,172.66.147.243",example.com,A record received
+reliable,3,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,0.696,"104.20.23.154,172.66.147.243",example.com,A record received
+reliable,3,cn-client30,192.168.30.0/24,dhcp_dora,success,35.787,192.168.30.100,,DORA completed; client address and default route configured
+reliable,3,cn-client30,192.168.30.0/24,dns_local,success,1.934,192.168.10.10,server.lab.test,A record received
+reliable,3,cn-client30,192.168.30.0/24,dns_upstream_first,success,37.895,"104.20.23.154,172.66.147.243",example.com,A record received
+reliable,3,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,0.892,"104.20.23.154,172.66.147.243",example.com,A record received
+loss,1,cn-client20,192.168.20.0/24,dhcp_dora,success,37.271,192.168.20.100,,DORA completed; client address and default route configured
+loss,1,cn-client20,192.168.20.0/24,dns_local,success,1.868,192.168.10.10,server.lab.test,A record received
+loss,1,cn-client20,192.168.20.0/24,dns_upstream_first,success,39.359,"172.66.147.243,104.20.23.154",example.com,A record received
+loss,1,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,0.735,"172.66.147.243,104.20.23.154",example.com,A record received
+loss,1,cn-client30,192.168.30.0/24,dhcp_dora,success,40.441,192.168.30.100,,DORA completed; client address and default route configured
+loss,1,cn-client30,192.168.30.0/24,dns_local,success,2.33,192.168.10.10,server.lab.test,A record received
+loss,1,cn-client30,192.168.30.0/24,dns_upstream_first,success,116.413,"104.20.23.154,172.66.147.243",example.com,A record received
+loss,1,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,0.701,"104.20.23.154,172.66.147.243",example.com,A record received
+loss,2,cn-client20,192.168.20.0/24,dhcp_dora,success,1036.454,192.168.20.100,,DORA completed; client address and default route configured
+loss,2,cn-client20,192.168.20.0/24,dns_local,success,1.92,192.168.10.10,server.lab.test,A record received
+loss,2,cn-client20,192.168.20.0/24,dns_upstream_first,success,39.807,"172.66.147.243,104.20.23.154",example.com,A record received
+loss,2,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,2013.18,"172.66.147.243,104.20.23.154",example.com,A record received
+loss,2,cn-client30,192.168.30.0/24,dhcp_dora,success,23.646,192.168.30.100,,DORA completed; client address and default route configured
+loss,2,cn-client30,192.168.30.0/24,dns_local,success,2.312,192.168.10.10,server.lab.test,A record received
+loss,2,cn-client30,192.168.30.0/24,dns_upstream_first,success,35.664,"104.20.23.154,172.66.147.243",example.com,A record received
+loss,2,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,2359.119,"104.20.23.154,172.66.147.243",example.com,A record received
+loss,3,cn-client20,192.168.20.0/24,dhcp_dora,success,30.439,192.168.20.100,,DORA completed; client address and default route configured
+loss,3,cn-client20,192.168.20.0/24,dns_local,success,2.038,192.168.10.10,server.lab.test,A record received
+loss,3,cn-client20,192.168.20.0/24,dns_upstream_first,success,39.821,"104.20.23.154,172.66.147.243",example.com,A record received
+loss,3,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,0.715,"104.20.23.154,172.66.147.243",example.com,A record received
+loss,3,cn-client30,192.168.30.0/24,dhcp_dora,success,27.846,192.168.30.100,,DORA completed; client address and default route configured
+loss,3,cn-client30,192.168.30.0/24,dns_local,success,1.562,192.168.10.10,server.lab.test,A record received
+loss,3,cn-client30,192.168.30.0/24,dns_upstream_first,success,40.102,"172.66.147.243,104.20.23.154",example.com,A record received
+loss,3,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,1.047,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,1,cn-client20,192.168.20.0/24,dhcp_dora,success,2645.848,192.168.20.100,,DORA completed; client address and default route configured
+mixed,1,cn-client20,192.168.20.0/24,dns_local,success,966.072,192.168.10.10,server.lab.test,A record received
+mixed,1,cn-client20,192.168.20.0/24,dns_upstream_first,success,797.696,"104.20.23.154,172.66.147.243",example.com,A record received
+mixed,1,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,213.733,"104.20.23.154,172.66.147.243",example.com,A record received
+mixed,1,cn-client30,192.168.30.0/24,dhcp_dora,success,3012.849,192.168.30.100,,DORA completed; client address and default route configured
+mixed,1,cn-client30,192.168.30.0/24,dns_local,success,794.295,192.168.10.10,server.lab.test,A record received
+mixed,1,cn-client30,192.168.30.0/24,dns_upstream_first,success,442.381,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,1,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,238.308,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,2,cn-client20,192.168.20.0/24,dhcp_dora,success,1315.784,192.168.20.100,,DORA completed; client address and default route configured
+mixed,2,cn-client20,192.168.20.0/24,dns_local,success,921.812,192.168.10.10,server.lab.test,A record received
+mixed,2,cn-client20,192.168.20.0/24,dns_upstream_first,success,1015.827,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,2,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,324.324,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,2,cn-client30,192.168.30.0/24,dhcp_dora,success,471.786,192.168.30.100,,DORA completed; client address and default route configured
+mixed,2,cn-client30,192.168.30.0/24,dns_local,success,1360.513,192.168.10.10,server.lab.test,A record received
+mixed,2,cn-client30,192.168.30.0/24,dns_upstream_first,success,296.436,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,2,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,208.201,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,3,cn-client20,192.168.20.0/24,dhcp_dora,success,455.974,192.168.20.100,,DORA completed; client address and default route configured
+mixed,3,cn-client20,192.168.20.0/24,dns_local,success,1335.251,192.168.10.10,server.lab.test,A record received
+mixed,3,cn-client20,192.168.20.0/24,dns_upstream_first,success,243.648,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,3,cn-client20,192.168.20.0/24,dns_upstream_repeat,success,210.214,"172.66.147.243,104.20.23.154",example.com,A record received
+mixed,3,cn-client30,192.168.30.0/24,dhcp_dora,success,1581.325,192.168.30.100,,DORA completed; client address and default route configured
+mixed,3,cn-client30,192.168.30.0/24,dns_local,success,610.967,192.168.10.10,server.lab.test,A record received
+mixed,3,cn-client30,192.168.30.0/24,dns_upstream_first,success,469.313,"104.20.23.154,172.66.147.243",example.com,A record received
+mixed,3,cn-client30,192.168.30.0/24,dns_upstream_repeat,success,262.605,"104.20.23.154,172.66.147.243",example.com,A record received

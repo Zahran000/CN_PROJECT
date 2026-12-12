@@ -18,7 +18,7 @@ def relayed(packet: bytes, giaddr: str) -> bytes:
 
 class DhcpProtocolTests(unittest.TestCase):
     def test_discover_gets_offer_from_giaddr_selected_scope(self) -> None:
-        request = relayed(build_client_packet(1, b"\x02\x00\x00\x00\x00\x01", 123), "192.168.10.1")
+        request = relayed(build_client_packet(1, b"\x02\x00\x00\x00\x00\x01", 123), "192.168.20.1")
         result = process_packet(request, LeasePool(120))
 
         self.assertIsNotNone(result)
@@ -26,7 +26,7 @@ class DhcpProtocolTests(unittest.TestCase):
         decoded = parse_bootp(response)
         self.assertEqual(message_type(response), 2)
         self.assertEqual(decoded.yiaddr, "192.168.20.100")
-        self.assertEqual((destination, port), ("192.168.10.1", 67))
+        self.assertEqual((destination, port), ("192.168.20.1", 67))
         options = parse_options(response)
         self.assertEqual(first_option(options, 3), ipaddress.IPv4Address("192.168.20.1").packed)
         self.assertEqual(first_option(options, 6), ipaddress.IPv4Address("192.168.10.10").packed)
@@ -34,12 +34,12 @@ class DhcpProtocolTests(unittest.TestCase):
     def test_request_acknowledges_offered_address(self) -> None:
         mac = b"\x02\x00\x00\x00\x00\x02"
         pool = LeasePool(120)
-        discover = relayed(build_client_packet(1, mac, 456), "192.168.10.2")
+        discover = relayed(build_client_packet(1, mac, 456), "192.168.30.1")
         offer, _, _ = process_packet(discover, pool)
         offered_ip = parse_bootp(offer).yiaddr
         request = relayed(
             build_client_packet(3, mac, 456, offered_ip, "192.168.10.10"),
-            "192.168.10.2",
+            "192.168.30.1",
         )
 
         response, _, _ = process_packet(request, pool)
@@ -48,8 +48,8 @@ class DhcpProtocolTests(unittest.TestCase):
 
     def test_scopes_are_separate_and_relay_address_is_required(self) -> None:
         pool = LeasePool(120)
-        first = relayed(build_client_packet(1, b"\x02\x00\x00\x00\x00\x03", 1), "192.168.10.1")
-        second = relayed(build_client_packet(1, b"\x02\x00\x00\x00\x00\x04", 2), "192.168.10.2")
+        first = relayed(build_client_packet(1, b"\x02\x00\x00\x00\x00\x03", 1), "192.168.20.1")
+        second = relayed(build_client_packet(1, b"\x02\x00\x00\x00\x00\x04", 2), "192.168.30.1")
         self.assertEqual(parse_bootp(process_packet(first, pool)[0]).yiaddr, "192.168.20.100")
         self.assertEqual(parse_bootp(process_packet(second, pool)[0]).yiaddr, "192.168.30.100")
 
@@ -73,7 +73,7 @@ class DhcpProtocolTests(unittest.TestCase):
             )
         request = relayed(
             build_client_packet(1, b"\x02\x00\x00\x00\x00\xff", 999),
-            "192.168.10.1",
+            "192.168.20.1",
         )
 
         self.assertIsNone(process_packet(request, pool))

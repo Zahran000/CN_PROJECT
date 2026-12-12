@@ -175,10 +175,10 @@ def main() -> None:
     rows: List[Dict[str, object]] = []
 
     try:
-        server_log = (logs / "dhcp-server.log").open("a", encoding="utf-8")
-        dns_log = (logs / "dns-resolver.log").open("a", encoding="utf-8")
-        relay1_log = (logs / "relay-router1.log").open("a", encoding="utf-8")
-        relay2_log = (logs / "relay-router2.log").open("a", encoding="utf-8")
+        server_log = (logs / "dhcp-server.log").open("w", encoding="utf-8")
+        dns_log = (logs / "dns-resolver.log").open("w", encoding="utf-8")
+        relay1_log = (logs / "relay-router1.log").open("w", encoding="utf-8")
+        relay2_log = (logs / "relay-router2.log").open("w", encoding="utf-8")
         log_handles.extend((server_log, dns_log, relay1_log, relay2_log))
         services.append(
             start_service("cn-server", server_script, ["--lease-seconds", str(args.lease_seconds)], server_log)

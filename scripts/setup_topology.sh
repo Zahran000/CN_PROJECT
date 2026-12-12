@@ -13,6 +13,11 @@ if ! command -v iptables >/dev/null 2>&1; then
     echo "Install it with: sudo apt install -y iptables" >&2
     exit 1
 fi
+if ! command -v ethtool >/dev/null 2>&1; then
+    echo "ethtool is required to disable TX checksum offload on router client links." >&2
+    echo "Install it with: sudo apt install -y ethtool" >&2
+    exit 1
+fi
 
 UPLINK=$(ip route show default | awk 'NR == 1 {print $5}')
 if [[ -z "$UPLINK" ]]; then
@@ -72,6 +77,8 @@ make_client_link() {
 
 make_client_link cn-router1 eth1 cn-client20 v-r1-client v-client20 192.168.20.1/24
 make_client_link cn-router2 eth1 cn-client30 v-r2-client v-client30 192.168.30.1/24
+ip netns exec cn-router1 ethtool -K eth1 tx off
+ip netns exec cn-router2 ethtool -K eth1 tx off
 
 ip link add v-server-uplink type veth peer name v-srv-ns
 ip link set v-srv-ns netns cn-server

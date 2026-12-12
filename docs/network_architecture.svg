@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1000" viewBox="0 0 1900 1000" role="img" aria-labelledby="title description">
+  <title id="title">CS3001 routed DHCP and DNS namespace lab architecture</title>
+  <desc id="description">Two client subnets connect through two DHCP relay routers to a central DHCP and DNS server on a shared server subnet. The server has an upstream NAT link for external DNS.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-dhcp" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-dns" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172033; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #475569; }
+      .net { fill: #f1f7fc; stroke: #39759b; stroke-width: 2; }
+      .net-title { font-size: 19px; font-weight: 700; fill: #174766; }
+      .node { fill: #ffffff; stroke: #64748b; stroke-width: 2; rx: 12; }
+      .router { fill: #fff7ed; stroke: #c2410c; stroke-width: 2.5; rx: 14; }
+      .server { fill: #f0fdf4; stroke: #15803d; stroke-width: 2.5; rx: 14; }
+      .external { fill: #f8fafc; stroke: #64748b; stroke-width: 2; rx: 12; }
+      .node-title { font-size: 18px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; fill: #475569; }
+      .link { fill: none; stroke: #334155; stroke-width: 3; marker-start: url(#arrow); marker-end: url(#arrow); }
+      .upstream-link { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+      .flow-dhcp { fill: none; stroke: #b45309; stroke-width: 3; stroke-dasharray: 9 6; marker-end: url(#arrow-dhcp); }
+      .flow-dns { fill: none; stroke: #1d4ed8; stroke-width: 3; stroke-dasharray: 4 5; marker-end: url(#arrow-dns); }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .dhcp-text { font-size: 15px; fill: #92400e; }
+      .dns-text { font-size: 15px; fill: #1e40af; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1900" height="1000" fill="#ffffff"/>
+  <text x="950" y="52" text-anchor="middle" class="title">Routed DHCP + DNS Namespace Lab</text>
+  <text x="950" y="82" text-anchor="middle" class="subtitle">CS3001 Computer Networks | Linux network namespaces, veth links, static routes, and tc netem</text>
+
+  <rect x="30" y="135" width="310" height="310" class="net"/>
+  <text x="185" y="170" text-anchor="middle" class="net-title">CLIENT LAN 1</text>
+  <text x="185" y="195" text-anchor="middle" class="body">192.168.20.0/24</text>
+  <rect x="55" y="245" width="260" height="110" class="node"/>
+  <text x="185" y="276" text-anchor="middle" class="node-title">cn-client20</text>
+  <text x="185" y="303" text-anchor="middle" class="body">eth0: DHCP .100/24</text>
+  <text x="185" y="328" text-anchor="middle" class="small">GW .20.1 | DNS .10.10</text>
+
+  <rect x="375" y="225" width="245" height="155" class="router"/>
+  <text x="497" y="258" text-anchor="middle" class="node-title">Router 1</text>
+  <text x="497" y="286" text-anchor="middle" class="body">cn-router1 | IPv4 forwarding</text>
+  <text x="497" y="314" text-anchor="middle" class="body">eth1 .20.1/24 — DHCP relay</text>
+  <text x="497" y="341" text-anchor="middle" class="body">eth0 .10.1/24 — server LAN</text>
+
+  <rect x="655" y="135" width="590" height="310" class="net"/>
+  <text x="950" y="170" text-anchor="middle" class="net-title">SHARED SERVER LAN | 192.168.10.0/24</text>
+  <text x="950" y="195" text-anchor="middle" class="small">Linux bridge br-cn-server connects server and both routers</text>
+  <rect x="700" y="245" width="230" height="120" class="server"/>
+  <text x="815" y="276" text-anchor="middle" class="node-title">cn-server</text>
+  <text x="815" y="303" text-anchor="middle" class="body">eth0: 192.168.10.10/24</text>
+  <text x="815" y="329" text-anchor="middle" class="body">DHCP UDP/67 | DNS UDP/53</text>
+  <text x="815" y="351" text-anchor="middle" class="small">DHCP scopes for .20.0/24 and .30.0/24</text>
+  <rect x="965" y="245" width="235" height="120" class="external"/>
+  <text x="1082" y="276" text-anchor="middle" class="node-title">Server-side routes</text>
+  <text x="1082" y="304" text-anchor="middle" class="body">.20.0/24 via 192.168.10.1</text>
+  <text x="1082" y="330" text-anchor="middle" class="body">.30.0/24 via 192.168.10.2</text>
+  <text x="1082" y="352" text-anchor="middle" class="small">Router defaults point to .10.10</text>
+
+  <rect x="1280" y="225" width="245" height="155" class="router"/>
+  <text x="1402" y="258" text-anchor="middle" class="node-title">Router 2</text>
+  <text x="1402" y="286" text-anchor="middle" class="body">cn-router2 | IPv4 forwarding</text>
+  <text x="1402" y="314" text-anchor="middle" class="body">eth1 .30.1/24 — DHCP relay</text>
+  <text x="1402" y="341" text-anchor="middle" class="body">eth0 .10.2/24 — server LAN</text>
+
+  <rect x="1560" y="135" width="310" height="310" class="net"/>
+  <text x="1715" y="170" text-anchor="middle" class="net-title">CLIENT LAN 2</text>
+  <text x="1715" y="195" text-anchor="middle" class="body">192.168.30.0/24</text>
+  <rect x="1585" y="245" width="260" height="110" class="node"/>
+  <text x="1715" y="276" text-anchor="middle" class="node-title">cn-client30</text>
+  <text x="1715" y="303" text-anchor="middle" class="body">eth0: DHCP .100/24</text>
+  <text x="1715" y="328" text-anchor="middle" class="small">GW .30.1 | DNS .10.10</text>
+
+  <path d="M315 300 L375 300" class="link"/>
+  <path d="M620 300 L700 300" class="link"/>
+  <path d="M930 300 L965 300" class="link"/>
+  <path d="M1200 300 L1280 300" class="link"/>
+  <path d="M1525 300 L1585 300" class="link"/>
+
+  <text x="343" y="285" text-anchor="middle" class="small">veth</text>
+  <text x="660" y="285" text-anchor="middle" class="small">eth0 .10.1</text>
+  <text x="1248" y="285" text-anchor="middle" class="small">eth0 .10.2</text>
+  <text x="1555" y="285" text-anchor="middle" class="small">veth</text>
+
+  <path d="M185 355 C280 420, 400 425, 497 380" class="flow-dhcp"/>
+  <path d="M815 365 C710 425, 600 425, 497 380" class="flow-dhcp"/>
+  <path d="M1715 355 C1615 420, 1500 425, 1402 380" class="flow-dhcp"/>
+  <path d="M815 365 C990 425, 1200 425, 1402 380" class="flow-dhcp"/>
+
+  <rect x="35" y="490" width="900" height="125" class="panel"/>
+  <text x="60" y="524" class="node-title" fill="#92400e">DHCP relay and DORA</text>
+  <text x="60" y="552" class="dhcp-text">Client broadcast: UDP 68 → 67 on its LAN. Each relay forwards to 192.168.10.10:67</text>
+  <text x="60" y="578" class="dhcp-text">using UDP 67 and sets giaddr to its client gateway (.20.1 or .30.1); replies return via that relay.</text>
+  <text x="60" y="601" class="small">Each subnet pool: .100–.200 | lease: 120 seconds | DORA: Discover → Offer → Request → ACK</text>
+
+  <rect x="965" y="490" width="900" height="125" class="panel"/>
+  <text x="990" y="524" class="node-title" fill="#1e40af">DNS queries and upstream path</text>
+  <text x="990" y="552" class="dns-text">Clients query 192.168.10.10:53 over UDP/53 through their gateway; server.lab.test is local.</text>
+  <text x="990" y="578" class="dns-text">Unknown lab.test names return NXDOMAIN; names outside lab.test are forwarded to 8.8.8.8:53.</text>
+  <text x="990" y="601" class="small">Cache TTL cap: 30 seconds | experiment queries: server.lab.test and example.com</text>
+
+  <rect x="515" y="690" width="870" height="205" class="panel"/>
+  <text x="950" y="725" text-anchor="middle" class="net-title">UPSTREAM DNS CONNECTIVITY</text>
+  <rect x="560" y="755" width="230" height="95" class="server"/>
+  <text x="675" y="786" text-anchor="middle" class="node-title">cn-server eth1</text>
+  <text x="675" y="815" text-anchor="middle" class="body">172.31.255.2/30</text>
+  <rect x="850" y="755" width="250" height="95" class="external"/>
+  <text x="975" y="786" text-anchor="middle" class="node-title">Host uplink + NAT</text>
+  <text x="975" y="815" text-anchor="middle" class="body">172.31.255.1/30</text>
+  <rect x="1160" y="755" width="185" height="95" class="external"/>
+  <text x="1252" y="786" text-anchor="middle" class="node-title">Upstream DNS</text>
+  <text x="1252" y="815" text-anchor="middle" class="body">8.8.8.8:53</text>
+  <path d="M790 802 L850 802" class="upstream-link"/>
+  <path d="M1100 802 L1160 802" class="flow-dns"/>
+  <text x="820" y="785" text-anchor="middle" class="small">veth</text>
+
+  <text x="950" y="952" text-anchor="middle" class="small">Router egress interfaces eth0/eth1 receive the experiment's tc netem profiles: reliable, 10% loss, or 100 ms delay + 5% loss.</text>
+</svg>

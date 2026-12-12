@@ -1,0 +1,37 @@
+2026-12-04 16:43:49,518 INFO Listening on eth1 (giaddr 192.168.20.1), forwarding to 192.168.10.10 via eth0
+2026-12-04 16:43:50,161 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:43:50,163 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:43:50,163 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:43:50,164 INFO Forwarded server DHCP type 5 to 255.255.255.255
+2026-12-04 16:43:50,929 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:43:50,930 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:43:50,930 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:43:50,931 INFO Forwarded server DHCP type 5 to 255.255.255.255
+2026-12-04 16:43:51,559 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:43:51,559 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:43:51,561 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:43:51,562 INFO Forwarded server DHCP type 5 to 255.255.255.255
+2026-12-04 16:43:52,371 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:43:52,371 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:43:52,372 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:43:52,373 INFO Forwarded server DHCP type 5 to 255.255.255.255
+2026-12-04 16:43:56,313 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:43:56,314 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:43:56,314 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:43:56,315 INFO Forwarded server DHCP type 5 to 255.255.255.255
+2026-12-04 16:44:04,228 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:44:04,228 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:44:04,229 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:44:04,230 INFO Forwarded server DHCP type 5 to 255.255.255.255
+2026-12-04 16:44:09,698 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:44:09,804 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:44:09,911 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:44:10,013 INFO Forwarded server DHCP type 5 to 255.255.255.255
+2026-12-04 16:44:15,083 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:44:15,191 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:44:15,630 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:44:15,738 INFO Forwarded server DHCP type 5 to 255.255.255.255
+2026-12-04 16:44:27,854 INFO Relayed client DHCP type 1 from ('0.0.0.0', 68)
+2026-12-04 16:44:28,426 INFO Forwarded server DHCP type 2 to 255.255.255.255
+2026-12-04 16:44:28,545 INFO Relayed client DHCP type 3 from ('0.0.0.0', 68)
+2026-12-04 16:44:28,654 INFO Forwarded server DHCP type 5 to 255.255.255.255

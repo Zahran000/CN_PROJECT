@@ -1,0 +1,58 @@
+2026-12-04 16:06:15,885 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:16,078 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:16,195 INFO Cache hit: example.com type 1
+2026-12-04 16:06:16,286 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:16,484 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:16,602 INFO Cache hit: example.com type 1
+2026-12-04 16:06:16,681 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:16,875 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:16,999 INFO Cache hit: example.com type 1
+2026-12-04 16:06:17,070 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:17,366 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:17,400 INFO Cache hit: example.com type 1
+2026-12-04 16:06:17,478 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:17,668 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:17,786 INFO Cache hit: example.com type 1
+2026-12-04 16:06:17,860 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:18,367 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:18,490 INFO Cache hit: example.com type 1
+2026-12-04 16:06:18,614 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:20,019 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:22,023 INFO Cache hit: example.com type 1
+2026-12-04 16:06:22,024 INFO Cache hit: example.com type 1
+2026-12-04 16:06:22,095 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:26,357 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:26,398 INFO Cache hit: example.com type 1
+2026-12-04 16:06:26,498 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:26,695 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:28,735 INFO Cache hit: example.com type 1
+2026-12-04 16:06:28,736 INFO Cache hit: example.com type 1
+2026-12-04 16:06:30,745 INFO Cache hit: example.com type 1
+2026-12-04 16:06:30,813 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:31,079 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:31,117 INFO Cache hit: example.com type 1
+2026-12-04 16:06:31,186 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:34,745 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:34,783 INFO Cache hit: example.com type 1
+2026-12-04 16:06:37,040 INFO Cache hit: example.com type 1
+2026-12-04 16:06:37,127 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:39,731 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:39,771 INFO Cache hit: example.com type 1
+2026-12-04 16:06:39,900 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:43,083 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:43,668 INFO Cache hit: example.com type 1
+2026-12-04 16:06:43,923 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:45,596 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:45,924 INFO Cache hit: example.com type 1
+2026-12-04 16:06:46,100 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:47,255 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:47,652 INFO Cache hit: example.com type 1
+2026-12-04 16:06:47,830 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:48,986 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:49,234 INFO Cache hit: example.com type 1
+2026-12-04 16:06:49,469 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:51,117 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:51,565 INFO Cache hit: example.com type 1
+2026-12-04 16:06:51,781 INFO Listening on 0.0.0.0:53; zone lab.test; upstream 8.8.8.8; cache TTL cap 30s
+2026-12-04 16:06:54,876 INFO Cache miss: example.com type 1; forwarding to 8.8.8.8
+2026-12-04 16:06:55,142 INFO Cache hit: example.com type 1

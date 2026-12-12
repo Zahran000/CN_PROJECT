@@ -15,6 +15,53 @@ from dhcp_protocol import build_client_packet, first_option, message_type, parse
 from dns_protocol import build_query, response_answers
 
 
+def extract_dhcp_payload(ip_packet: bytes) -> Optional[bytes]:
+    if not ip_packet or ip_packet[0] >> 4 != 4:
+        if len(ip_packet) < 14 or ip_packet[12:14] != b"\x08\x00":
+            return None
+        ip_packet = ip_packet[14:]
+    if len(ip_packet) < 20 or ip_packet[0] >> 4 != 4 or ip_packet[9] != socket.IPPROTO_UDP:
+        return None
+    header_length = (ip_packet[0] & 0x0F) * 4
+    total_length = struct.unpack("!H", ip_packet[2:4])[0]
+    fragment_offset = struct.unpack("!H", ip_packet[6:8])[0] & 0x1FFF
+    if header_length < 20 or fragment_offset or total_length > len(ip_packet):
+        return None
+    if total_length < header_length + 8:
+        return None
+
+    source_port, destination_port, udp_length = struct.unpack(
+        "!HHH", ip_packet[header_length : header_length + 6]
+    )
+    if source_port != 67 or destination_port != 68 or udp_length < 8:
+        return None
+    udp_end = header_length + udp_length
+    if udp_end > total_length:
+        return None
+    return ip_packet[header_length + 8 : udp_end]
+
+
+def receive_dhcp_payload(packet_socket: socket.socket, deadline: float) -> Optional[bytes]:
+    while time.monotonic() < deadline:
+        packet_socket.settimeout(max(0.01, deadline - time.monotonic()))
+        try:
+            packet, _ = packet_socket.recvfrom(65535)
+        except socket.timeout:
+            return None
+        payload = extract_dhcp_payload(packet)
+        if payload:
+            return payload
+    return None
+
+
+def elapsed_ms(started_at: Optional[float], finished_at: Optional[float] = None) -> Optional[float]:
+    if started_at is None:
+        return None
+    if finished_at is None:
+        finished_at = time.monotonic()
+    return round((finished_at - started_at) * 1000, 3)
+
+
 def interface_mac(interface: str) -> bytes:
     try:
         import fcntl
@@ -31,9 +78,15 @@ def dhcp_exchange(
 ) -> Tuple[Dict[str, object], Optional[Dict[str, str]]]:
     mac = interface_mac(interface)
     xid = secrets.randbits(32)
-    started = time.monotonic()
     subprocess.run(
         ["ip", "-4", "addr", "flush", "dev", interface, "scope", "global"],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    subprocess.run(
+        ["ip", "route", "replace", "255.255.255.255/32", "dev", interface, "scope", "link"],
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
@@ -47,35 +100,55 @@ def dhcp_exchange(
         "query": "",
         "detail": "",
     }
+    started_at = None
 
-    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client:
+    protocol = socket.htons(0x0003)
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client, socket.socket(
+        socket.AF_PACKET, socket.SOCK_DGRAM, protocol
+    ) as packet_listener:
+        packet_listener.bind((interface, 0))
         client.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
         client.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        client.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE, interface.encode() + b"\0")
         client.bind(("0.0.0.0", 68))
 
         offer = None
+        received_packets = 0
+        rejected_packets = []
         for _ in range(retries):
+            if started_at is None:
+                started_at = time.monotonic()
             client.sendto(build_client_packet(1, mac, xid), ("255.255.255.255", 67))
             deadline = time.monotonic() + timeout
             while time.monotonic() < deadline:
-                client.settimeout(max(0.01, deadline - time.monotonic()))
                 try:
-                    packet, _ = client.recvfrom(4096)
-                    bootp = parse_bootp(packet)
-                    if bootp.xid == xid and bootp.mac == mac and message_type(packet) == 2:
-                        offer = (packet, bootp)
+                    packet = receive_dhcp_payload(packet_listener, deadline)
+                    if packet is None:
                         break
-                except socket.timeout:
-                    break
-                except ValueError:
+                    received_packets += 1
+                    bootp = parse_bootp(packet)
+                    received_type = message_type(packet)
+                    if bootp.xid == xid and bootp.mac == mac and received_type == 2:
+                        offer = (packet, bootp)
+                        offer_received_at = time.monotonic()
+                        break
+                    rejected_packets.append(
+                        "xid=%08x mac=%s type=%s"
+                        % (bootp.xid, bootp.mac.hex(":"), received_type)
+                    )
+                except ValueError as error:
+                    rejected_packets.append("malformed packet: %s" % error)
                     continue
             if offer:
                 break
 
         if not offer:
-            report["detail"] = "No DHCP OFFER received after %d attempts" % retries
-            report["duration_ms"] = round((time.monotonic() - started) * 1000, 3)
+            report["detail"] = "No matching DHCP OFFER after %d attempts; received %d UDP packet(s)" % (
+                retries,
+                received_packets,
+            )
+            if rejected_packets:
+                report["detail"] += "; last packet: " + rejected_packets[-1]
+            report["duration_ms"] = elapsed_ms(started_at)
             return report, None
 
         offer_packet, offer_bootp = offer
@@ -83,31 +156,32 @@ def dhcp_exchange(
         server_id = first_option(offer_options, 54)
         if not server_id or len(server_id) != 4:
             report["detail"] = "DHCP OFFER did not include a valid server identifier"
-            report["duration_ms"] = round((time.monotonic() - started) * 1000, 3)
+            report["duration_ms"] = elapsed_ms(started_at, offer_received_at)
             return report, None
         server_ip = str(ipaddress.IPv4Address(server_id))
         request = build_client_packet(3, mac, xid, offer_bootp.yiaddr, server_ip)
         acknowledgement = None
+        ack_received_at = None
         for _ in range(retries):
             client.sendto(request, ("255.255.255.255", 67))
             deadline = time.monotonic() + timeout
             while time.monotonic() < deadline:
-                client.settimeout(max(0.01, deadline - time.monotonic()))
                 try:
-                    packet, _ = client.recvfrom(4096)
+                    packet = receive_dhcp_payload(packet_listener, deadline)
+                    if packet is None:
+                        break
                     bootp = parse_bootp(packet)
                     if bootp.xid != xid or bootp.mac != mac:
                         continue
                     kind = message_type(packet)
                     if kind == 5:
                         acknowledgement = (packet, bootp)
+                        ack_received_at = time.monotonic()
                         break
                     if kind == 6:
                         report["detail"] = "DHCP server sent NAK"
-                        report["duration_ms"] = round((time.monotonic() - started) * 1000, 3)
+                        report["duration_ms"] = elapsed_ms(started_at)
                         return report, None
-                except socket.timeout:
-                    break
                 except ValueError:
                     continue
             if acknowledgement:
@@ -115,7 +189,7 @@ def dhcp_exchange(
 
         if not acknowledgement:
             report["detail"] = "No DHCP ACK received after %d attempts" % retries
-            report["duration_ms"] = round((time.monotonic() - started) * 1000, 3)
+            report["duration_ms"] = elapsed_ms(started_at)
             return report, None
 
         ack_packet, ack_bootp = acknowledgement
@@ -125,7 +199,7 @@ def dhcp_exchange(
         mask = first_option(ack_options, 1)
         if not router or len(router) != 4 or not dns_server or len(dns_server) != 4:
             report["detail"] = "DHCP ACK lacks router or DNS configuration"
-            report["duration_ms"] = round((time.monotonic() - started) * 1000, 3)
+            report["duration_ms"] = elapsed_ms(started_at, ack_received_at)
             return report, None
         prefix = ipaddress.IPv4Network("0.0.0.0/" + str(ipaddress.IPv4Address(mask))).prefixlen if mask else 24
         configuration = {
@@ -151,9 +225,9 @@ def dhcp_exchange(
     )
     report.update(
         status="success",
-        duration_ms=round((time.monotonic() - started) * 1000, 3),
+        duration_ms=elapsed_ms(started_at, ack_received_at),
         address=configuration["address"],
-        detail="DORA completed; client address and default route configured",
+        detail="DORA completed; address and default route configured after ACK",
     )
     return report, configuration
 

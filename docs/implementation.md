@@ -11,6 +11,7 @@
 - DNS cache TTL is capped at 30 seconds; cache misses are forwarded to `8.8.8.8`.
 - Conditions: baseline (no qdisc), 10% loss, and 100 ms delay plus 5% loss. Impairments are attached to both egress interfaces of both routers.
 - Three runs per condition, from each of the two client namespaces. The CSV has one row each for DORA, local DNS, first upstream DNS lookup, and repeated upstream lookup.
+- DHCP duration is measured from immediately before the first Discover send to receipt of the matching ACK; client address and route configuration are excluded.
 
 The initial namespace layout intentionally uses one direct veth link per client LAN. When adding a second client to either LAN, put a Linux bridge on that LAN and connect both client veths and the router-facing veth to it.
 
@@ -24,6 +25,7 @@ The initial namespace layout intentionally uses one direct veth link per client 
 - `src/dns_protocol.py` contains DNS message parsing and encoding; `src/dns_resolver.py` serves local authoritative data and a TTL-limited upstream cache.
 - `src/lab_client.py` performs DORA, configures the assigned client address and route, then sends local and upstream DNS queries.
 - `experiments/apply_netem.sh` applies or removes the selected impairment; `experiments/run_experiments.py` starts services, runs all clients/conditions, and writes CSV and service logs under `experiments/results/`.
+- `run.sh OUTPUT.csv [RUNS]` is an optional wrapper that requires an explicit output path and defaults to three runs. `capture_evidence.sh [OUTPUT_DIR]` writes into a new timestamped directory by default. `diagnose_dhcp.sh [OUTPUT.csv]` writes its diagnostic results under `/tmp` by default.
 
 ## Windows-to-VM code transfer
 
@@ -35,7 +37,7 @@ The selected iterative workflow is a VirtualBox shared folder:
 
    ```bash
    sudo apt update
-   sudo apt install -y virtualbox-guest-utils iptables
+   sudo apt install -y virtualbox-guest-utils iptables ethtool
    sudo usermod -aG vboxsf vboxuser
    sudo reboot
    ```
@@ -56,10 +58,10 @@ From the mounted project folder:
 
 ```bash
 cd /media/sf_CN-Project
-sudo bash scripts/setup_topology.sh
+sudo bash scripts/run_corrected_evaluation.sh
 ```
 
-The topology script requires `iproute2` and `iptables`. It uses the VM's existing default interface for source NAT so the resolver in `cn-server` can reach `8.8.8.8`; it only adds forwarding/NAT rules for the lab's dedicated `172.31.255.0/30` uplink. It saves and restores the host network namespace's previous `net.ipv4.ip_forward` value.
+The evaluation script runs the unit tests, then builds the topology and runs the corrected experiment. Topology setup requires `iproute2`, `iptables`, and `ethtool`; it disables TX checksum offload on each router's client-facing veth interface, as required by the validated lab setup. It uses the VM's existing default interface for source NAT so the resolver in `cn-server` can reach `8.8.8.8`; it only adds forwarding/NAT rules for the lab's dedicated `172.31.255.0/30` uplink. It saves and restores the host network namespace's previous `net.ipv4.ip_forward` value.
 
 Check the namespace links and routed reachability before running the measurements:
 
@@ -69,19 +71,17 @@ sudo ip netns exec cn-router1 ping -c 2 192.168.10.10
 sudo ip netns exec cn-router2 ping -c 2 192.168.10.10
 ```
 
-Start the full experiment:
+The evaluation wrapper writes the corrected CSV to `submission/updated-evaluation/results.csv` and fresh logs alongside it. It refuses to overwrite an existing CSV or log directory; pass a new path when intentionally running another complete evaluation:
 
 ```bash
-sudo python3 experiments/run_experiments.py
+sudo bash scripts/run_corrected_evaluation.sh submission/updated-evaluation/second-run/results.csv
 ```
 
-The runner starts one DHCP server and two relays, and starts a fresh DNS resolver for each client/run pair so each pair can measure a cache miss followed by a repeat/cache-hit query. It records DORA and DNS status/timing in `experiments/results/results.csv`; component logs are in `experiments/results/logs/`. The resolver log labels cache hits and misses. A failed upstream query is recorded as a DNS failure, not reported as success.
+The runner starts one DHCP server and two relays, and starts a fresh DNS resolver for each client/run pair so each pair can measure a cache miss followed by a repeat/cache-hit query. It records Discover-to-ACK and DNS status/timing; component logs are written beside the selected output under `logs/`. Each run truncates those log files to prevent messages from earlier runs appearing as current results. The resolver log labels cache hits and misses. A failed upstream query is recorded as a DNS failure, not reported as success.
 
 To select another output file or run count:
 
-```bash
-sudo python3 experiments/run_experiments.py --output /tmp/cn-results.csv --runs 3
-```
+The output path is deliberately separate from the originally submitted results. Preserve it together with the regenerated report for any revised evaluation.
 
 After the experiment, remove the topology:
 
